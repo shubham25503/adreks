@@ -37,17 +37,43 @@ export function Contact() {
     if (errorMessage) setErrorMessage("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim()) {
       setErrorMessage("Please share your name and email address so we can reach you.");
       return;
     }
+
+    const webhookUrl =
+      import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL ||
+      "https://script.google.com/macros/s/AKfycbxuTSM4hmh48lJ0I0U5PtNFIMecMFt9NAReL4o9kcfXLEhg4yW5dMXPCed8DM9qzz6A/exec";
+
     setStatus("sending");
-    // Simulate brief send or mailto fallback
-    setTimeout(() => {
+    setErrorMessage("");
+
+    try {
+      const response = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          timestamp: new Date().toISOString(),
+          name: form.name.trim(),
+          email: form.email.trim(),
+          business: form.business.trim(),
+          service: form.service,
+          details: form.details.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Request failed");
+      }
+
       setStatus("sent");
-    }, 900);
+    } catch {
+      setStatus("idle");
+      setErrorMessage("Could not send your enquiry right now. Please try again or email kavan.desai@adrexks.com.");
+    }
   };
 
   return (

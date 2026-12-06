@@ -8,7 +8,7 @@ const CARDS = [
     key: "AD",
     acronym: "AD",
     title: "Advertising & Design",
-    angle: -25,
+    angle: -31,
     dark: true,
     bg: "linear-gradient(155deg, #3c096c 0%, #17042b 100%)",
     border: "1px solid rgba(216, 180, 254, 0.25)",
@@ -17,7 +17,7 @@ const CARDS = [
     key: "RE",
     acronym: "RE",
     title: "Reach & Engagement",
-    angle: -8.5,
+    angle: -10.5,
     dark: false,
     bg: "linear-gradient(155deg, #f6e7e0 0%, #ebd8d1 100%)",
     border: "1px solid rgba(22, 21, 21, 0.08)",
@@ -26,7 +26,7 @@ const CARDS = [
     key: "X",
     acronym: "X",
     title: "Execution",
-    angle: 8.5,
+    angle: 10.5,
     dark: false,
     bg: "linear-gradient(155deg, #edd8ff 0%, #d8b4fe 100%)",
     border: "1px solid rgba(147, 51, 234, 0.18)",
@@ -35,7 +35,7 @@ const CARDS = [
     key: "KS",
     acronym: "KS",
     title: "Keep Scaling",
-    angle: 25,
+    angle: 31,
     dark: true,
     bg: "linear-gradient(155deg, #2d064e 0%, #110220 100%)",
     border: "1px solid rgba(216, 180, 254, 0.25)",
@@ -60,11 +60,11 @@ export function HelicalMethod() {
   const isMobile = winSize.w < 840;
   const isLaptop = !isMobile && (winSize.w < 1340 || winSize.h < 800);
 
-  const cardW = isMobile ? 250 : isLaptop ? 225 : 265;
-  const cardH = isMobile ? 280 : isLaptop ? 255 : 295;
-  const pivotDistance = isLaptop ? 460 : 540;
-  const domeW = isMobile ? 340 : isLaptop ? 520 : 620;
-  const domeH = isMobile ? 210 : isLaptop ? 300 : 350;
+  const cardW = isMobile ? 280 : isLaptop ? 275 : 315;
+  const cardH = isMobile ? 315 : isLaptop ? 310 : 350;
+  const pivotDistance = isLaptop ? 650 : 760;
+  const domeW = isMobile ? 360 : isLaptop ? 600 : 720;
+  const domeH = isMobile ? 220 : isLaptop ? 315 : 370;
 
   return (
     <section
@@ -189,21 +189,21 @@ export function HelicalMethod() {
               style={{
                 position: "absolute",
                 left: "50%",
-                bottom: isMobile ? "105px" : isLaptop ? "120px" : "140px",
+                bottom: isMobile ? "110px" : isLaptop ? "125px" : "145px",
                 width: `${cardW}px`,
                 height: `${cardH}px`,
-                transformOrigin: isMobile ? "50% 340px" : `50% ${pivotDistance}px`,
+                transformOrigin: isMobile ? "50% 360px" : `50% ${pivotDistance}px`,
                 transform,
                 opacity,
                 pointerEvents,
                 zIndex,
-                borderRadius: "1.45rem",
+                borderRadius: "1.65rem",
                 background: card.bg,
                 border: card.border,
                 boxShadow: isHovered
                   ? "0 28px 60px -12px rgba(22, 21, 21, 0.28)"
                   : "0 18px 42px -14px rgba(22, 21, 21, 0.18)",
-                padding: isLaptop ? "20px 18px" : "24px 22px",
+                padding: isLaptop ? "26px 24px" : "30px 26px",
                 overflow: "hidden",
                 cursor: "pointer",
                 transition:
@@ -214,7 +214,7 @@ export function HelicalMethod() {
                 <div
                   className="font-display"
                   style={{
-                    fontSize: isLaptop ? "1.65rem" : "1.95rem",
+                    fontSize: isLaptop ? "2rem" : "2.3rem",
                     fontWeight: 800,
                     lineHeight: 1,
                     color: card.dark ? "#ffffff" : "#161515",
@@ -225,12 +225,12 @@ export function HelicalMethod() {
                 </div>
                 <p
                   style={{
-                    marginTop: "8px",
-                    fontSize: isLaptop ? "0.92rem" : "1.02rem",
+                    marginTop: "10px",
+                    fontSize: isLaptop ? "1.02rem" : "1.14rem",
                     fontWeight: 500,
                     lineHeight: 1.3,
                     color: card.dark ? "rgba(255, 255, 255, 0.9)" : "rgba(22, 21, 21, 0.85)",
-                    maxWidth: "155px",
+                    maxWidth: "175px",
                   }}
                 >
                   {card.title}
@@ -243,8 +243,8 @@ export function HelicalMethod() {
                   position: "absolute",
                   right: "-4px",
                   bottom: "-4px",
-                  width: isLaptop ? "145px" : "170px",
-                  height: isLaptop ? "115px" : "135px",
+                  width: isLaptop ? "175px" : "205px",
+                  height: isLaptop ? "140px" : "165px",
                   pointerEvents: "none",
                 }}
               >

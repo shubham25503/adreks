@@ -119,7 +119,7 @@ export function AboutIntro() {
               No juggling five vendors. No ideas lost between departments. Led by Kavan Desai, our mission is turning thoughtful creative into measurable business growth.
             </p>
             <Link
-              to="/why-us"
+              to="/our-edge"
               style={{
                 color: "#b500ff",
                 textDecoration: "none",
@@ -130,7 +130,7 @@ export function AboutIntro() {
                 gap: "6px",
               }}
             >
-              Why choose Adrexks →
+              Explore our edge →
             </Link>
           </div>
         </div>

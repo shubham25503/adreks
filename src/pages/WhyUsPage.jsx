@@ -74,7 +74,7 @@ export function WhyUsPage() {
   return (
     <div style={{ background: "var(--bg-deep)" }}>
       <PageTop
-        eyebrow="WHY WE · ABOUT ADREXKS · VISION & MISSION"
+        eyebrow="OUR EDGE · ABOUT ADREXKS · VISION & MISSION"
         title={
           <>
             Why brands choose<br />

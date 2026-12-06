@@ -29,7 +29,7 @@ function App() {
   let pageContent;
   if (pathname === '/') {
     pageContent = <HomePage />;
-  } else if (pathname === '/why-us' || pathname === '/studio') {
+  } else if (pathname === '/our-edge' || pathname === '/why-us' || pathname === '/studio') {
     pageContent = <WhyUsPage />;
   } else if (pathname === '/services') {
     pageContent = <ServicesPage />;

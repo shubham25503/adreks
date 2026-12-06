@@ -68,19 +68,19 @@ export function getRouteSeo(pathname, servicesData) {
     };
   }
 
-  if (pathname === "/why-us" || pathname === "/studio") {
+  if (pathname === "/our-edge" || pathname === "/why-us" || pathname === "/studio") {
     return {
-      title: "Why Choose ADREXKS | Best Digital Marketing & Creative Agency",
+      title: "Our Edge | ADREXKS Digital Marketing & Creative Agency",
       description:
-        "Discover why ambitious brands choose ADREXKS in Ahmedabad, India. One connected creative and performance team, founder-led clarity, and measurable ROI.",
+        "Discover our edge at ADREXKS in Ahmedabad, India. One connected creative and performance team, founder-led clarity, vision, mission, and measurable ROI.",
       keywords: [
         ...BASE_KEYWORDS,
+        "Adrexks our edge",
         "why choose Adrexks",
-        "why Adrexks digital marketing agency",
         "best creative agency Ahmedabad",
         "results driven marketing agency India",
       ].join(", "),
-      canonical: `${SITE_URL}/why-us`,
+      canonical: `${SITE_URL}/our-edge`,
     };
   }
 

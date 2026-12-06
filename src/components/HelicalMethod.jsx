@@ -82,7 +82,7 @@ export function HelicalMethod() {
         flexDirection: "column",
         justifyContent: "space-between",
         paddingTop: "clamp(32px, 4.5vw, 56px)",
-        paddingBottom: "20px",
+        paddingBottom: "0px",
       }}
     >
       {/* Top Header */}
@@ -302,31 +302,6 @@ export function HelicalMethod() {
             ADRE<span style={{ color: "#b500ff" }}>X</span>KS
           </span>
         </div>
-      </div>
-
-      {/* Step Indicator Dots */}
-      <div style={{ display: "flex", justifyContent: "center", gap: "8px", position: "relative", zIndex: 12 }}>
-        {[0, 1, 2, 3, 4].map((st) => {
-          const isCurrent = step === st;
-          return (
-            <button
-              key={st}
-              type="button"
-              onClick={() => setStep(st)}
-              aria-label={`Jump to blueprint stage ${st}`}
-              style={{
-                width: isCurrent ? "24px" : "6px",
-                height: "6px",
-                borderRadius: "9999px",
-                background: isCurrent ? "#b500ff" : "rgba(22, 21, 21, 0.2)",
-                border: "none",
-                cursor: "pointer",
-                padding: 0,
-                transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-              }}
-            />
-          );
-        })}
       </div>
     </section>
   );

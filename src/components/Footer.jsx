@@ -74,6 +74,26 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              {[
+                { href: "/aeo", label: "AEO" },
+                { href: "/geo", label: "GEO" },
+              ].map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    style={{
+                      color: "rgba(248, 246, 252, 0.75)",
+                      textDecoration: "none",
+                      fontSize: "0.92rem",
+                      transition: "color 0.2s",
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(248, 246, 252, 0.75)")}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

@@ -1,4 +1,4 @@
-const SITE_URL = "https://adrexks.in";
+const SITE_URL = "https://www.adrexks.com";
 const SITE_NAME = "ADREXKS";
 const DEFAULT_IMAGE = `${SITE_URL}/assets/hero-visual.webp`;
 
@@ -117,6 +117,43 @@ export function getRouteSeo(pathname, servicesData) {
         canonical: `${SITE_URL}/services/${match.slug}`,
       };
     }
+  }
+
+  if (pathname === "/aeo") {
+    return {
+      title: "Answer Engine Optimization (AEO) Agency | ADREXKS",
+      description:
+        "Answer Engine Optimization (AEO) by ADREXKS. Structure your brand's expertise for featured snippets, voice search, and direct AI answers.",
+      keywords: [
+        ...BASE_KEYWORDS,
+        "Answer Engine Optimization",
+        "AEO agency",
+        "AEO services India",
+        "featured snippets optimization",
+        "voice search SEO",
+        "FAQ schema optimization",
+      ].join(", "),
+      canonical: `${SITE_URL}/aeo`,
+    };
+  }
+
+  if (pathname === "/geo") {
+    return {
+      title: "Generative Engine Optimization (GEO) Agency | ADREXKS",
+      description:
+        "Generative Engine Optimization (GEO) by ADREXKS. Get cited and recommended across ChatGPT, Perplexity, Gemini, and Google AI Overviews.",
+      keywords: [
+        ...BASE_KEYWORDS,
+        "Generative Engine Optimization",
+        "GEO agency",
+        "GEO services India",
+        "AI search optimization",
+        "ChatGPT SEO",
+        "Perplexity AI visibility",
+        "Google AI Overviews optimization",
+      ].join(", "),
+      canonical: `${SITE_URL}/geo`,
+    };
   }
 
   if (pathname === "/work") {

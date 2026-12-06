@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adrexks.in/sitemap.xml
+Sitemap: https://www.adrexks.com/sitemap.xml

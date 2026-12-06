@@ -14,6 +14,7 @@ import { ServicesPage } from './pages/ServicesPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { WorkPage } from './pages/WorkPage';
 import { ContactPage } from './pages/ContactPage';
+import { SearchDisciplinePage } from './pages/SearchDisciplinePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SERVICES_DATA } from './data/servicesData';
 import { applyRouteSeo } from './utils/seo';
@@ -35,6 +36,10 @@ function App() {
   } else if (pathname.startsWith('/services/')) {
     const slug = pathname.split('/')[2];
     pageContent = <ServiceDetailPage slug={slug} />;
+  } else if (pathname === '/aeo') {
+    pageContent = <SearchDisciplinePage mode="aeo" />;
+  } else if (pathname === '/geo') {
+    pageContent = <SearchDisciplinePage mode="geo" />;
   } else if (pathname === '/work') {
     pageContent = <WorkPage />;
   } else if (pathname === '/contact') {

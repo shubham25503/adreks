@@ -1,14 +1,13 @@
 import React from "react";
-import { NinjaStar } from "../Primitives";
-import { ServiceIcon } from "./ServiceIcon";
+import { AdrexksLogo } from "../Primitives";
 
 /**
- * Center smartphone mockup with soft purple halo, elliptical pedestal ring,
- * and background orbital connection ring.
+ * Center smartphone mockup with ADREXKS splash screen, flowing purple wave,
+ * elliptical pedestal ring, and background orbital connection ring.
  */
-export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isLaptop, isMobile }) {
+export function ServicesPhoneMockup({ step, hoveredIndex, phoneUp, isLaptop, isMobile }) {
   const orbitSizeW = isLaptop ? 560 : 680;
-  const orbitSizeH = isLaptop ? 390 : 460;
+  const orbitSizeH = isLaptop ? 360 : 420;
 
   return (
     <div
@@ -18,9 +17,9 @@ export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isL
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        width: isLaptop ? "182px" : "clamp(192px, 15.5vw, 222px)",
-        height: isLaptop ? "332px" : "clamp(352px, 29vw, 392px)",
-        marginTop: isMobile ? "0px" : isLaptop ? "-74px" : "-86px",
+        width: isLaptop ? "172px" : "clamp(182px, 14.5vw, 208px)",
+        height: isLaptop ? "295px" : "clamp(310px, 25vw, 350px)",
+        marginTop: isMobile ? "0px" : isLaptop ? "-115px" : "-130px",
       }}
     >
       {/* Large subtle circular orbital ring connecting the 5 cards around the phone */}
@@ -29,7 +28,7 @@ export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isL
           aria-hidden="true"
           style={{
             position: "absolute",
-            top: "58%",
+            top: "68%",
             left: "50%",
             transform: "translate(-50%, -50%)",
             width: `${orbitSizeW}px`,
@@ -42,7 +41,6 @@ export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isL
             transition: "opacity 0.7s ease",
           }}
         >
-          {/* Subtle lime anchor nodes on the ring */}
           {[
             { top: "24%", left: "3.5%" },
             { top: "24%", right: "3.5%" },
@@ -57,7 +55,10 @@ export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isL
                 width: "6px",
                 height: "6px",
                 borderRadius: "50%",
-                background: step >= idx + 2 || hoveredIndex === idx ? "var(--acid-lime, #D6FF75)" : "rgba(214, 255, 117, 0.35)",
+                background:
+                  step >= idx + 2 || hoveredIndex === idx
+                    ? "var(--acid-lime, #D6FF75)"
+                    : "rgba(214, 255, 117, 0.35)",
                 boxShadow: hoveredIndex === idx ? "0 0 10px rgba(214, 255, 117, 0.7)" : "none",
                 transition: "all 0.35s ease",
                 ...pos,
@@ -72,8 +73,9 @@ export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isL
         aria-hidden="true"
         style={{
           position: "absolute",
-          inset: "-60px",
-          background: "radial-gradient(circle at 50% 48%, rgba(168, 85, 247, 0.28) 0%, rgba(88, 28, 135, 0.1) 45%, transparent 72%)",
+          inset: "-55px",
+          background:
+            "radial-gradient(circle at 50% 48%, rgba(168, 85, 247, 0.3) 0%, rgba(88, 28, 135, 0.12) 45%, transparent 72%)",
           filter: "blur(18px)",
           zIndex: 0,
           pointerEvents: "none",
@@ -91,8 +93,8 @@ export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isL
           bottom: isLaptop ? "-18px" : "-22px",
           left: "50%",
           transform: "translateX(-50%)",
-          width: isLaptop ? "260px" : "300px",
-          height: "36px",
+          width: isLaptop ? "245px" : "280px",
+          height: "34px",
           borderRadius: "50%",
           border: "1px solid rgba(192, 132, 252, 0.35)",
           background:
@@ -110,10 +112,10 @@ export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isL
           position: "relative",
           width: "100%",
           height: "100%",
-          borderRadius: isLaptop ? "34px" : "38px",
-          background: "linear-gradient(180deg, #130624 0%, #090213 100%)",
-          border: "1.5px solid rgba(192, 132, 252, 0.28)",
-          boxShadow: "0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
+          borderRadius: isLaptop ? "32px" : "36px",
+          background: "linear-gradient(180deg, #120522 0%, #070110 100%)",
+          border: "1.5px solid rgba(192, 132, 252, 0.32)",
+          boxShadow: "0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
           transform: phoneUp ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 140px, 0) scale(0.8)",
           opacity: phoneUp ? 1 : 0.2,
           zIndex: 3,
@@ -125,22 +127,22 @@ export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isL
         {/* Dynamic Island */}
         <div
           style={{
-            width: isLaptop ? "62px" : "70px",
-            height: isLaptop ? "16px" : "18px",
+            width: isLaptop ? "56px" : "64px",
+            height: isLaptop ? "14px" : "16px",
             background: "#000000",
             borderRadius: "9999px",
             margin: isLaptop ? "8px auto 0" : "10px auto 0",
             display: "flex",
             alignItems: "center",
             justifyContent: "flex-end",
-            paddingRight: "6px",
+            paddingRight: "5px",
             zIndex: 6,
           }}
         >
           <div
             style={{
-              width: "7px",
-              height: "7px",
+              width: "6px",
+              height: "6px",
               borderRadius: "50%",
               background: "#161616",
               border: "1px solid rgba(255, 255, 255, 0.15)",
@@ -154,18 +156,20 @@ export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isL
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            padding: isLaptop ? "3px 16px 0" : "4px 20px 0",
-            fontSize: isLaptop ? "0.6rem" : "0.65rem",
+            padding: isLaptop ? "3px 16px 0" : "4px 18px 0",
+            fontSize: isLaptop ? "0.58rem" : "0.62rem",
             fontWeight: 600,
             color: "#ffffff",
+            position: "relative",
+            zIndex: 4,
           }}
         >
           <span>9:41</span>
-          <div style={{ display: "flex", gap: "5px", alignItems: "center" }}>
-            <span style={{ fontSize: "0.56rem" }}>5G</span>
+          <div style={{ display: "flex", gap: "4px", alignItems: "center" }}>
+            <span style={{ fontSize: "0.54rem" }}>5G</span>
             <div
               style={{
-                width: "16px",
+                width: "15px",
                 height: "8px",
                 border: "1px solid #fff",
                 borderRadius: "2.5px",
@@ -177,108 +181,104 @@ export function ServicesPhoneMockup({ services, step, hoveredIndex, phoneUp, isL
           </div>
         </div>
 
-        {/* In-Phone App Nav */}
+        {/* Centered Brand Splash + Growth Suite */}
         <div
           style={{
+            flex: 1,
             display: "flex",
-            justifyContent: "space-between",
+            flexDirection: "column",
             alignItems: "center",
-            padding: isLaptop ? "8px 14px 6px" : "10px 16px 8px",
-            borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+            justifyContent: "center",
+            paddingBottom: "38px",
+            position: "relative",
+            zIndex: 4,
+            textAlign: "center",
           }}
         >
-          <span style={{ fontSize: "0.85rem", color: "var(--brand-bright)", fontWeight: 700 }}>‹</span>
+          <AdrexksLogo size={isLaptop ? 36 : 42} showText={false} subtitle={null} />
           <span
             className="font-display"
-            style={{ fontSize: isLaptop ? "0.75rem" : "0.82rem", fontWeight: 700, color: "#fff", letterSpacing: "0.08em" }}
+            style={{
+              marginTop: "8px",
+              fontSize: isLaptop ? "0.86rem" : "0.96rem",
+              fontWeight: 800,
+              letterSpacing: "0.14em",
+              color: "#ffffff",
+            }}
           >
             ADREXKS
           </span>
-          <NinjaStar style={{ width: "11px", height: "11px", color: "var(--acid-lime)" }} />
-        </div>
-
-        {/* Stack Header */}
-        <div style={{ padding: isLaptop ? "8px 12px 4px" : "10px 14px 6px" }}>
-          <h4 className="font-display" style={{ fontSize: isLaptop ? "0.8rem" : "0.88rem", color: "#fff", fontWeight: 600 }}>
+          <p
+            style={{
+              marginTop: isLaptop ? "12px" : "16px",
+              marginBottom: 0,
+              fontSize: isLaptop ? "1.02rem" : "1.14rem",
+              fontWeight: 500,
+              color: "rgba(255, 255, 255, 0.92)",
+              letterSpacing: "-0.02em",
+            }}
+          >
             Growth Suite
-          </h4>
+          </p>
         </div>
 
-        {/* 5 Clean Icon + Title + Chevron Rows */}
-        <div
+        {/* Luminous Purple Wave SVG across Bottom of Phone Screen */}
+        <svg
+          viewBox="0 0 220 110"
+          preserveAspectRatio="none"
+          aria-hidden="true"
           style={{
-            padding: isLaptop ? "2px 9px" : "2px 10px",
-            display: "flex",
-            flexDirection: "column",
-            gap: isLaptop ? "4px" : "5px",
-            flex: 1,
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: "100%",
+            height: "105px",
+            pointerEvents: "none",
+            zIndex: 2,
           }}
         >
-          {services.map((srv, idx) => {
-            const isActive = step >= idx + 2 || hoveredIndex === idx;
-            const isHighlighted = hoveredIndex === idx;
-            return (
-              <div
-                key={srv.n}
-                style={{
-                  padding: isLaptop ? "5px 8px" : "6px 10px",
-                  borderRadius: "11px",
-                  background: isHighlighted
-                    ? "rgba(168, 85, 247, 0.18)"
-                    : isActive
-                      ? "rgba(255, 255, 255, 0.06)"
-                      : "rgba(255, 255, 255, 0.02)",
-                  border: isHighlighted
-                    ? "1px solid rgba(214, 255, 117, 0.45)"
-                    : isActive
-                      ? "1px solid rgba(255, 255, 255, 0.14)"
-                      : "1px solid rgba(255, 255, 255, 0.05)",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: "8px",
-                  transition: "all 0.3s ease",
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-                  <span style={{ flexShrink: 0, display: "flex", opacity: isActive ? 1 : 0.55 }}>
-                    <ServiceIcon
-                      index={idx}
-                      size={isLaptop ? 12 : 13}
-                      color={isHighlighted ? "var(--acid-lime, #D6FF75)" : "#e9d5ff"}
-                    />
-                  </span>
-                  <span
-                    style={{
-                      fontSize: isLaptop ? "0.62rem" : "0.68rem",
-                      color: isActive ? "#fff" : "rgba(255, 255, 255, 0.65)",
-                      fontWeight: 500,
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                    }}
-                  >
-                    {srv.title}
-                  </span>
-                </div>
-                <span
-                  style={{
-                    fontSize: "0.75rem",
-                    color: isHighlighted ? "var(--acid-lime, #D6FF75)" : "rgba(255, 255, 255, 0.4)",
-                    lineHeight: 1,
-                    flexShrink: 0,
-                  }}
-                >
-                  ›
-                </span>
-              </div>
-            );
-          })}
-        </div>
+          <defs>
+            <linearGradient id="phone-wave-grad-1" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#4c1d95" stopOpacity="0.2" />
+              <stop offset="50%" stopColor="#a855f7" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#e9d5ff" stopOpacity="0.85" />
+            </linearGradient>
+            <linearGradient id="phone-wave-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#7e22ce" stopOpacity="0.1" />
+              <stop offset="55%" stopColor="#c084fc" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#6b21a8" stopOpacity="0.7" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 95 C55 88, 120 42, 220 22 L220 110 L0 110 Z"
+            fill="url(#phone-wave-grad-2)"
+          />
+          <path
+            d="M0 105 C70 96, 130 58, 220 34"
+            fill="none"
+            stroke="url(#phone-wave-grad-1)"
+            strokeWidth="3"
+          />
+          <path
+            d="M0 92 C60 80, 125 46, 220 20"
+            fill="none"
+            stroke="rgba(233, 213, 255, 0.55)"
+            strokeWidth="1.4"
+          />
+        </svg>
 
         {/* Bottom Home Indicator */}
-        <div style={{ padding: "8px 0 10px", display: "flex", justifyContent: "center" }}>
-          <div style={{ width: "86px", height: "3.5px", background: "rgba(255, 255, 255, 0.25)", borderRadius: "2px" }} />
+        <div
+          style={{
+            padding: "8px 0 9px",
+            display: "flex",
+            justifyContent: "center",
+            position: "relative",
+            zIndex: 4,
+          }}
+        >
+          <div style={{ width: "78px", height: "3px", background: "rgba(255, 255, 255, 0.28)", borderRadius: "2px" }} />
         </div>
       </div>
     </div>

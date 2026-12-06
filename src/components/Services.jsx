@@ -40,7 +40,7 @@ export const SERVICES = [
 
 export function Services() {
   const sectionRef = useRef(null);
-  const { step, setStep, unlockScroll } = useBidirectionalScrollLock({ sectionRef, maxStep: 6 });
+  const { step, unlockScroll } = useBidirectionalScrollLock({ sectionRef, maxStep: 6 });
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [windowDimensions, setWindowDimensions] = useState({
     w: typeof window !== "undefined" ? window.innerWidth : 1200,
@@ -66,21 +66,21 @@ export function Services() {
   const isLaptop = !isMobile && (windowDimensions.w < 1340 || windowDimensions.h < 820);
   const scaleRatio = Math.min(windowDimensions.w / 1440, 1) * Math.min(windowDimensions.h / 900, 1);
 
-  // Desktop & Laptop target coordinates: symmetrical 2-left, 2-right, and Card 05 clearly below the phone
+  // Desktop & Laptop target coordinates: symmetrical 2-left, 2-right, and Card 05 with generous space below phone
   const desktopCardTargets = isLaptop
     ? [
         { x: -340, y: -125 }, // 01 Top Left
         { x: 340, y: -125 },  // 02 Top Right
         { x: -355, y: 45 },   // 03 Bottom Left
         { x: 355, y: 45 },    // 04 Bottom Right
-        { x: 0, y: 185 },     // 05 Bottom Center (below phone pedestal)
+        { x: 0, y: 195 },     // 05 Bottom Center
       ]
     : [
         { x: -420 * scaleRatio, y: -140 * scaleRatio }, // 01 Top Left
         { x: 420 * scaleRatio, y: -140 * scaleRatio },  // 02 Top Right
         { x: -435 * scaleRatio, y: 55 * scaleRatio },   // 03 Bottom Left
         { x: 435 * scaleRatio, y: 55 * scaleRatio },    // 04 Bottom Right
-        { x: 0, y: 215 * scaleRatio },                  // 05 Bottom Center (below phone pedestal)
+        { x: 0, y: 225 * scaleRatio },                  // 05 Bottom Center
       ];
 
   const phoneUp = step >= 1;
@@ -193,43 +193,6 @@ export function Services() {
             selectService={selectService}
           />
         )}
-      </div>
-
-      {/* Footer Step Indicator & Navigation */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: "8px",
-          zIndex: 10,
-        }}
-      >
-        {/* Navigation Indicator Dots */}
-        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          {[0, 1, 2, 3, 4, 5, 6].map((st) => {
-            const isCurrent = step === st;
-            return (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setStep(st)}
-                aria-label={`Jump to stage ${st}`}
-                style={{
-                  width: isCurrent ? "24px" : "6px",
-                  height: "6px",
-                  borderRadius: "9999px",
-                  background: isCurrent ? "#ffffff" : "rgba(255, 255, 255, 0.2)",
-                  boxShadow: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  padding: 0,
-                  transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                }}
-              />
-            );
-          })}
-        </div>
       </div>
 
       <style>{`

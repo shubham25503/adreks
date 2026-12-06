@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { RollText } from "./Primitives";
 import { BlueprintCardVisual } from "./BlueprintCardVisual";
-import { useBidirectionalScrollLock } from "../hooks/useBidirectionalScrollLock";
+import { useScrollScrubLock } from "../hooks/useScrollScrubLock";
 
 const CARDS = [
   {
@@ -44,7 +44,7 @@ const CARDS = [
 
 export function HelicalMethod() {
   const sectionRef = useRef(null);
-  const { step, setStep } = useBidirectionalScrollLock({ sectionRef, maxStep: 4 });
+  const { progress } = useScrollScrubLock({ sectionRef, maxProgress: 4, sensitivity: 0.0014 });
   const [hoveredIdx, setHoveredIdx] = useState(null);
   const [winSize, setWinSize] = useState({
     w: typeof window !== "undefined" ? window.innerWidth : 1200,
@@ -154,30 +154,28 @@ export function HelicalMethod() {
           let zIndex = idx + 2;
 
           if (isMobile) {
-            const activeIdx = step - 1;
-            const isActive = activeIdx === idx;
-            const isPast = activeIdx > idx;
-            if (isActive) {
-              transform = "translate3d(-50%, 0, 0) rotate(0deg) scale(1)";
-              opacity = 1;
-              pointerEvents = "auto";
-              zIndex = 8;
-            } else if (isPast) {
-              transform = "translate3d(-120%, 28px, 0) rotate(-28deg) scale(0.82)";
-              opacity = 0;
-            } else {
-              transform = "translate3d(20%, 28px, 0) rotate(28deg) scale(0.82)";
-              opacity = 0;
-            }
+            const enterT = Math.max(0, Math.min(1, progress - idx));
+            const exitT = idx < CARDS.length - 1 ? Math.max(0, Math.min(1, progress - (idx + 1))) : 0;
+            const rot = (1 - enterT) * 28 - exitT * 28;
+            const tx = -50 + (1 - enterT) * 70 - exitT * 70;
+            const ty = (1 - enterT) * 26 + exitT * 26;
+            const sc = 0.82 + enterT * 0.18 - exitT * 0.18;
+            transform = `translate3d(${tx}%, ${ty}px, 0) rotate(${rot}deg) scale(${sc})`;
+            opacity = Math.min(1, enterT * 1.4) * (1 - exitT);
+            pointerEvents = enterT > 0.6 && exitT < 0.3 ? "auto" : "none";
+            zIndex = enterT > 0.5 && exitT < 0.5 ? 8 : idx + 2;
           } else {
-            const isOut = step >= idx + 1;
-            const liftY = isHovered ? -14 : 0;
-            transform = isOut
-              ? `translate3d(-50%, ${liftY}px, 0) rotate(${card.angle}deg) scale(${isHovered ? 1.03 : 1})`
-              : "translate3d(-50%, 50px, 0) rotate(-58deg) scale(0.68)";
-            opacity = isOut ? 1 : 0;
-            pointerEvents = isOut ? "auto" : "none";
-            zIndex = isHovered ? 14 : idx + 2;
+            const t = Math.max(0, Math.min(1, progress - idx));
+            const eased = 1 - Math.pow(1 - t, 2.2);
+            const angle = -60 + (card.angle + 60) * eased;
+            const liftY = isHovered && t > 0.9 ? -14 : 0;
+            const yOffset = (1 - eased) * 48 + liftY;
+            const sc = (0.72 + 0.28 * eased) * (isHovered && t > 0.9 ? 1.03 : 1);
+
+            transform = `translate3d(-50%, ${yOffset}px, 0) rotate(${angle}deg) scale(${sc})`;
+            opacity = Math.min(1, t * 1.4);
+            pointerEvents = t > 0.75 ? "auto" : "none";
+            zIndex = isHovered && t > 0.9 ? 14 : idx + 2;
           }
 
           return (
@@ -185,7 +183,6 @@ export function HelicalMethod() {
               key={card.key}
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
-              onClick={() => setStep(idx + 1)}
               style={{
                 position: "absolute",
                 left: "50%",
@@ -206,8 +203,8 @@ export function HelicalMethod() {
                 padding: isLaptop ? "26px 24px" : "30px 26px",
                 overflow: "hidden",
                 cursor: "pointer",
-                transition:
-                  "transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.48s ease, box-shadow 0.35s ease",
+                willChange: "transform, opacity",
+                transition: "box-shadow 0.35s ease",
               }}
             >
               <div style={{ position: "relative", zIndex: 2 }}>

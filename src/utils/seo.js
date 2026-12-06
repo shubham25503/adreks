@@ -176,4 +176,12 @@ export function applyRouteSeo(pathname, servicesData) {
 
   upsertMeta('meta[name="twitter:title"]', "name", "twitter:title", seo.title);
   upsertMeta('meta[name="twitter:description"]', "name", "twitter:description", seo.description);
+
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", "page_view", {
+      page_path: pathname,
+      page_title: seo.title,
+      page_location: seo.canonical,
+    });
+  }
 }

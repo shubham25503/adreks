@@ -2,7 +2,7 @@ import React from "react";
 import { ServiceCardBody } from "./ServiceCardBody";
 
 /**
- * 5 symmetrical floating service cards orbiting the phone on desktop & laptop.
+ * 5 horizontal glass service cards arranged symmetrically around the phone on desktop & laptop.
  */
 export function DesktopServiceCards({
   services,
@@ -27,10 +27,10 @@ export function DesktopServiceCards({
         onClick={() => selectService(service.title)}
         style={{
           position: "absolute",
-          width: isLaptop ? "clamp(250px, 21vw, 290px)" : "clamp(280px, 23vw, 340px)",
+          width: isLaptop ? "clamp(260px, 22vw, 305px)" : "clamp(290px, 24vw, 340px)",
           transform: isCardOut
-            ? `translate3d(${target.x}px, ${target.y}px, 0) scale(1) rotate(${target.r}deg)`
-            : "translate3d(0, 0, 0) scale(0.25) rotate(0deg)",
+            ? `translate3d(${target.x}px, ${target.y}px, 0) scale(1)`
+            : "translate3d(0, 0, 0) scale(0.25)",
           opacity: isCardOut ? 1 : 0,
           pointerEvents: isCardOut ? "auto" : "none",
           zIndex: isHovered ? 20 : i === 4 ? 7 : 5,
@@ -42,18 +42,20 @@ export function DesktopServiceCards({
           className="service-floating-card"
           style={{
             width: "100%",
-            padding: isLaptop ? "16px 18px" : "22px 24px",
-            borderRadius: isLaptop ? "1.2rem" : "1.4rem",
-            background: isHovered ? "rgba(20, 8, 34, 0.98)" : "rgba(14, 5, 24, 0.94)",
+            padding: isLaptop ? "16px 18px" : "20px 22px",
+            borderRadius: "1.15rem",
+            background: isHovered
+              ? "linear-gradient(145deg, rgba(32, 12, 54, 0.96) 0%, rgba(15, 5, 28, 0.96) 100%)"
+              : "linear-gradient(145deg, rgba(22, 8, 38, 0.92) 0%, rgba(12, 4, 22, 0.92) 100%)",
             border: isHovered
-              ? "1px solid rgba(255, 255, 255, 0.28)"
-              : "1px solid rgba(255, 255, 255, 0.1)",
+              ? "1px solid rgba(214, 255, 117, 0.45)"
+              : "1px solid rgba(192, 132, 252, 0.22)",
             boxShadow: isHovered
-              ? "0 28px 70px -10px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.12)"
-              : "0 20px 50px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.05)",
+              ? "0 24px 60px -10px rgba(0, 0, 0, 0.9), 0 0 24px rgba(168, 85, 247, 0.16)"
+              : "0 18px 45px -10px rgba(0, 0, 0, 0.8)",
             backdropFilter: "blur(18px)",
             WebkitBackdropFilter: "blur(18px)",
-            transform: isHovered ? "translateY(-6px) scale(1.025)" : "translateY(0) scale(1)",
+            transform: isHovered ? "translateY(-5px) scale(1.02)" : "translateY(0) scale(1)",
             transition:
               "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease",
           }}

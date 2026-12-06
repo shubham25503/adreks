@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { RollText, SectionLabel } from "./Primitives";
+import { RollText } from "./Primitives";
 import { ServicesPhoneMockup } from "./services/ServicesPhoneMockup";
 import { DesktopServiceCards } from "./services/DesktopServiceCards";
 import { MobileServicesDeck } from "./services/MobileServicesDeck";
@@ -8,31 +8,31 @@ export const SERVICES = [
   {
     n: "01",
     title: "Social Media & Content",
-    body: "Always-on social presence, planned with intent and made to stop the scroll.",
+    body: "Build presence and engage the right audience.",
     tag: "Social · Content",
   },
   {
     n: "02",
     title: "Performance Marketing",
-    body: "Paid campaigns built around the right audience, the right message and constant testing.",
+    body: "Run targeted campaigns that drive real results.",
     tag: "Google · Meta Ads",
   },
   {
     n: "03",
     title: "Search & Digital Growth",
-    body: "Get discovered where your customers search: on Google, on maps, and inside answer engines.",
+    body: "Get discovered and attract high-intent clients.",
     tag: "SEO · AEO · GEO",
   },
   {
     n: "04",
     title: "Branding & Creative Design",
-    body: "Identities and collateral that make a business look as good as it actually is.",
+    body: "Create a memorable and consistent brand identity.",
     tag: "Visual Identity",
   },
   {
     n: "05",
     title: "Website Design & Development",
-    body: "Fast, responsive digital experiences built to establish authority and convert visitors into clients.",
+    body: "Modern, fast, and conversion-focused websites.",
     tag: "Modern Web · UI/UX",
   },
 ];
@@ -300,21 +300,21 @@ export function Services() {
   const isLaptop = !isMobile && (windowDimensions.w < 1340 || windowDimensions.h < 820);
   const scaleRatio = Math.min(windowDimensions.w / 1440, 1) * Math.min(windowDimensions.h / 900, 1);
 
-  // Desktop & Laptop target coordinates: symmetrical 2-left, 2-right, and Card 05 anchored at bottom center
+  // Desktop & Laptop target coordinates: symmetrical 2-left, 2-right, and Card 05 clearly below the phone
   const desktopCardTargets = isLaptop
     ? [
-        { x: -340, y: -110, r: -2.5 }, // 01 Top Left
-        { x: 340, y: -115, r: 2.5 },  // 02 Top Right
-        { x: -350, y: 105, r: -1.5 }, // 03 Bottom Left
-        { x: 350, y: 105, r: 1.5 },   // 04 Bottom Right
-        { x: 0, y: 195, r: 0 },       // 05 Bottom Center
+        { x: -340, y: -125 }, // 01 Top Left
+        { x: 340, y: -125 },  // 02 Top Right
+        { x: -355, y: 45 },   // 03 Bottom Left
+        { x: 355, y: 45 },    // 04 Bottom Right
+        { x: 0, y: 185 },     // 05 Bottom Center (below phone pedestal)
       ]
     : [
-        { x: -440 * scaleRatio, y: -130 * scaleRatio, r: -3 }, // 01 Top Left
-        { x: 440 * scaleRatio, y: -140 * scaleRatio, r: 3 },  // 02 Top Right
-        { x: -450 * scaleRatio, y: 130 * scaleRatio, r: -2 }, // 03 Bottom Left
-        { x: 450 * scaleRatio, y: 130 * scaleRatio, r: 2 },   // 04 Bottom Right
-        { x: 0, y: 245 * scaleRatio, r: 0 },                  // 05 Bottom Center
+        { x: -420 * scaleRatio, y: -140 * scaleRatio }, // 01 Top Left
+        { x: 420 * scaleRatio, y: -140 * scaleRatio },  // 02 Top Right
+        { x: -435 * scaleRatio, y: 55 * scaleRatio },   // 03 Bottom Left
+        { x: 435 * scaleRatio, y: 55 * scaleRatio },    // 04 Bottom Right
+        { x: 0, y: 215 * scaleRatio },                  // 05 Bottom Center (below phone pedestal)
       ];
 
   const phoneUp = step >= 1;
@@ -325,34 +325,62 @@ export function Services() {
       ref={sectionRef}
       style={{
         position: "relative",
-        background: "var(--bg-deep)",
+        background:
+          "radial-gradient(ellipse 70% 55% at 50% 54%, rgba(109, 40, 217, 0.22) 0%, rgba(28, 7, 52, 0.25) 48%, transparent 78%), var(--bg-deep)",
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        paddingTop: "clamp(24px, 3.5vw, 40px)",
-        paddingBottom: "clamp(20px, 3vw, 36px)",
+        paddingTop: "clamp(28px, 4vw, 48px)",
+        paddingBottom: "clamp(20px, 3vw, 34px)",
         overflow: "hidden",
         perspective: "1200px",
       }}
     >
       {/* Section Header */}
       <div className="container-custom" style={{ textAlign: "center", zIndex: 10, width: "100%" }}>
-        <div style={{ display: "inline-block" }}>
-          <SectionLabel index="03">Capabilities & Services</SectionLabel>
+        <div
+          className="label-mono"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "14px",
+            color: "rgba(248, 247, 251, 0.72)",
+            letterSpacing: "0.22em",
+            fontSize: "0.72rem",
+          }}
+        >
+          <span style={{ width: "36px", height: "1px", background: "rgba(216, 180, 254, 0.35)" }} />
+          <span>OUR SERVICES</span>
+          <span style={{ width: "36px", height: "1px", background: "rgba(216, 180, 254, 0.35)" }} />
         </div>
+
         <RollText
           as="h2"
           className="font-display"
           emClassName="serif-em"
           style={{
-            marginTop: "16px",
-            fontSize: "clamp(2rem, 4.2vw, 4.2rem)",
+            marginTop: "14px",
+            fontSize: "clamp(2rem, 4vw, 3.8rem)",
             color: "#ffffff",
-            lineHeight: 1.05,
+            lineHeight: 1.06,
           }}
           parts={["A connected set", { em: "of growth services." }]}
         />
+
+        <p
+          style={{
+            marginTop: "10px",
+            marginBottom: 0,
+            fontSize: "clamp(0.88rem, 1.1vw, 0.98rem)",
+            color: "rgba(248, 247, 251, 0.65)",
+            maxWidth: "580px",
+            marginInline: "auto",
+            lineHeight: 1.5,
+          }}
+        >
+          Five core services that work together to build your brand, grow your audience, and drive results.
+        </p>
       </div>
 
       {/* Central 3D Showcase Stage */}
@@ -375,6 +403,7 @@ export function Services() {
           hoveredIndex={hoveredIndex}
           phoneUp={phoneUp}
           isLaptop={isLaptop}
+          isMobile={isMobile}
         />
 
         {!isMobile && (

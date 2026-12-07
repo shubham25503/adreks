@@ -46,7 +46,7 @@ export function Contact() {
 
     const webhookUrl =
       import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL ||
-      "https://script.google.com/macros/s/AKfycbxuTSM4hmh48lJ0I0U5PtNFIMecMFt9NAReL4o9kcfXLEhg4yW5dMXPCed8DM9qzz6A/exec";
+      "https://script.google.com/macros/s/AKfycbwijeZ2NFPwG3yEvpby0WJCMU79MKDm-NBfj5oP3YE0BUzHzZfqQYQ4vwVg5PR5a_ij/exec";
 
     setStatus("sending");
     setErrorMessage("");

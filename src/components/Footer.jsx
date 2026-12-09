@@ -47,7 +47,7 @@ export function Footer() {
               An independent digital & creative agency bringing strategy, creative and growth together for ambitious businesses.
             </p>
             <p className="label-mono" style={{ color: "rgba(248, 246, 252, 0.4)", marginTop: "24px" }}>
-              Ahmedabad, India · Working everywhere
+              Maninagar, Ahmedabad, Gujarat, India · Working everywhere
             </p>
           </div>
 

@@ -205,7 +205,7 @@ export function Contact() {
                 >
                   📍
                 </span>
-                <span>Ahmedabad, India · Working everywhere</span>
+                <span>Maninagar, Ahmedabad, Gujarat, India · Working everywhere</span>
               </p>
             </div>
 
